@@ -1,0 +1,5 @@
+# Plik bazy tworzy się sam przy pierwszym uruchomieniu (każdy ma swój)
+baza/hotel.db
+
+.DS_Store
+Thumbs.db

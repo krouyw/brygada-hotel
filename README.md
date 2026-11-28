@@ -1,2 +1,64 @@
-# Team Brygada 
-Projekt - hotel
+# Hotel Zacisze — system obsługi hotelu
+
+Projekt zespołowy, temat **11. Hotel**: pokoje, rezerwacje, meldunki, raporty.
+
+Aplikacja internetowa dla recepcji hotelu: obsługa pokoi i gości, rezerwacje, zameldowanie i wymeldowanie, raporty.
+
+## Zespół
+
+| Rola | Osoba | Zadania |
+|---|---|---|
+| Programista UI | Dima | formularze, kontrolki, wygląd |
+| Programista logiki | Ustin | operacje na danych, walidacja |
+| Programista bazy danych | Siamion | baza SQLite, zapytania |
+| Tester / dokumentalista | Ulian | testy, instrukcja użytkownika, prezentacja |
+
+## Technologie
+
+- HTML5, CSS, JavaScript
+- PHP 8 (klasa `SQLite3`)
+- baza danych **SQLite** (jeden plik `baza/hotel.db`)
+- XAMPP (serwer Apache z PHP)
+
+## Jak uruchomić
+
+1. W XAMPP uruchomić **Apache** (MySQL nie jest potrzebny).
+2. Skopiować projekt do folderu `htdocs/hotel` (albo sklonować tam repozytorium).
+3. Otworzyć http://localhost/hotel/
+
+Przy pierwszym uruchomieniu baza `baza/hotel.db` tworzy się sama z pliku `baza/hotel.sql`. Żeby wrócić do danych przykładowych, wystarczy usunąć plik `baza/hotel.db`.
+
+## Postęp prac
+
+| Moduł | Zakres | Stan |
+|---|---|---|
+| 1. Start | wygląd strony, baza danych, funkcje pomocnicze, plan testów | 🔧 w trakcie |
+| 2. Pokoje | lista pokoi, dodawanie, zmiana statusu, usuwanie | ⏳ zaplanowane |
+| 3. Goście | lista gości, wyszukiwanie, dodawanie, usuwanie | ⏳ zaplanowane |
+| 4. Rezerwacje | nowa rezerwacja ze sprawdzeniem terminu, anulowanie | ⏳ zaplanowane |
+| 5. Meldunki | zameldowanie, wymeldowanie z wyliczeniem kwoty, historia | ⏳ zaplanowane |
+| 6. Raporty i dokumentacja | obłożenie, przychód, statystyki, instrukcja, prezentacja | ⏳ zaplanowane |
+
+## Dziennik prac
+
+Prace rozpoczęte. Kolejność w każdym module: **UI** (wygląd i formularze) → **baza** (dane z bazy) → **logika** (obsługa formularzy i walidacja) → **tester** (sprawdzenie i opis).
+
+## Dokumentacja
+
+- `docs/testy.md` — plan i wyniki testów (w przygotowaniu)
+
+## Struktura plików
+
+```
+index.php, pokoje.php, goscie.php,     strony aplikacji
+rezerwacje.php, meldunki.php, raporty.php
+header.php, footer.php                 wspólny nagłówek z menu i stopka
+polaczenie.php                         połączenie z bazą SQLite
+funkcje.php                            funkcje pomocnicze
+styl.css                               wygląd strony
+walidacja.js                           sprawdzanie formularza rezerwacji
+img/                                   zdjęcia
+baza/hotel.sql                         tabele i dane przykładowe
+baza/kwerendy.txt                      przykładowe zapytania SQL
+docs/                                  testy, instrukcja, prezentacja
+```
