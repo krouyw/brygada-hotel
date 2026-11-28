@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hotel Zacisze - <?php echo $tytul; ?></title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<header>
+    <h1>Hotel Zacisze</h1>
+    <nav>
+        <a href="index.php">Strona główna</a>
+    </nav>
+</header>
+<main>
+    <h2><?php echo $tytul; ?></h2>
