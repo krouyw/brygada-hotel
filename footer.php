@@ -4,3 +4,7 @@
 </footer>
 </body>
 </html>
+<?php
+// Zamknięcie połączenia z bazą
+$baza->close();
+?>
