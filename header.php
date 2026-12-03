@@ -15,3 +15,12 @@
 </header>
 <main>
     <h2><?php echo $tytul; ?></h2>
+    <?php
+    // Komunikaty po wysłaniu formularza
+    if (!empty($komunikat)) {
+        echo '<p class="komunikat ok">' . $komunikat . '</p>';
+    }
+    if (!empty($blad)) {
+        echo '<p class="komunikat blad">' . $blad . '</p>';
+    }
+    ?>
