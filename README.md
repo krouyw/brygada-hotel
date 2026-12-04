@@ -8,7 +8,7 @@ Aplikacja internetowa dla recepcji hotelu: obsługa pokoi i gości, rezerwacje, 
 
 | Rola | Osoba | Zadania |
 |---|---|---|
-| Programista UI | Dima | formularze, kontrolki, wygląd |
+| Programista UI | Dmytro | formularze, kontrolki, wygląd |
 | Programista logiki | Ustin | operacje na danych, walidacja |
 | Programista bazy danych | Siamion | baza SQLite, zapytania |
 | Tester / dokumentalista | Ulian | testy, instrukcja użytkownika, prezentacja |
@@ -32,8 +32,8 @@ Przy pierwszym uruchomieniu baza `baza/hotel.db` tworzy się sama z pliku `baza/
 
 | Moduł | Zakres | Stan |
 |---|---|---|
-| 1. Start | wygląd strony, baza danych, funkcje pomocnicze, plan testów | 🔧 w trakcie |
-| 2. Pokoje | lista pokoi, dodawanie, zmiana statusu, usuwanie | ⏳ zaplanowane |
+| 1. Start | wygląd strony, baza danych, funkcje pomocnicze, plan testów | ✅ gotowe |
+| 2. Pokoje | lista pokoi, dodawanie, zmiana statusu, usuwanie | 🔧 w trakcie |
 | 3. Goście | lista gości, wyszukiwanie, dodawanie, usuwanie | ⏳ zaplanowane |
 | 4. Rezerwacje | nowa rezerwacja ze sprawdzeniem terminu, anulowanie | ⏳ zaplanowane |
 | 5. Meldunki | zameldowanie, wymeldowanie z wyliczeniem kwoty, historia | ⏳ zaplanowane |
@@ -41,11 +41,16 @@ Przy pierwszym uruchomieniu baza `baza/hotel.db` tworzy się sama z pliku `baza/
 
 ## Dziennik prac
 
-Prace rozpoczęte. Kolejność w każdym module: **UI** (wygląd i formularze) → **baza** (dane z bazy) → **logika** (obsługa formularzy i walidacja) → **tester** (sprawdzenie i opis).
+### Moduł 1: Start
+
+- **UI:** szablon strony (nagłówek z menu, stopka), arkusz stylów `styl.css`, strona główna.
+- **Baza:** 4 tabele w `baza/hotel.sql` z danymi przykładowymi, połączenie `polaczenie.php`, liczby na stronie głównej.
+- **Logika:** funkcje pomocnicze `funkcje.php`, wyświetlanie komunikatów i błędów.
+- **Testy:** plan testów `docs/testy.md`.
 
 ## Dokumentacja
 
-- `docs/testy.md` — plan i wyniki testów (w przygotowaniu)
+- [Testy](docs/testy.md) — plan i wyniki testów
 
 ## Struktura plików
 
