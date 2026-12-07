@@ -11,6 +11,7 @@
     <h1>Hotel Zacisze</h1>
     <nav>
         <a href="index.php">Strona główna</a>
+        <a href="pokoje.php">Pokoje</a>
     </nav>
 </header>
 <main>

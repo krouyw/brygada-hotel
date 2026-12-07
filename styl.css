@@ -63,14 +63,65 @@ footer { text-align: center; color: #888; font-size: 13px; padding: 24px; }
 .baner-tekst h3 { font-size: 26px; font-family: Georgia, serif; margin: 0; }
 .baner-tekst p { margin: 4px 0 0; }
 
-/* ----- komunikaty ----- */
+/* ----- tabele ----- */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; vertical-align: middle; }
+th { background: #f6f6f3; font-size: 13px; color: #555; }
+tr:hover td { background: #fafaf7; }
+td small { color: #777; }
+.pusto { text-align: center; color: #888; padding: 16px; }
+.miniatura { width: 64px; height: 42px; object-fit: cover; border-radius: 4px; display: block; }
+
+/* ----- formularze ----- */
+label { display: block; font-weight: bold; font-size: 13px; margin: 10px 0 4px; }
+input, select { width: 100%; padding: 8px; border: 1px solid #bbb; border-radius: 4px; font-size: 14px; }
+button, input[type="submit"] {
+    width: auto;
+    background: #1f4e4a;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 14px;
+}
+button:hover, input[type="submit"]:hover { background: #2c6b65; }
+input.maly, button.maly { padding: 5px 10px; font-size: 13px; margin-top: 0; }
+input.usun, button.usun { background: #a33; }
+input.usun:hover, button.usun:hover { background: #c44; }
+
+.filtr { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+.filtr input, .filtr select { width: auto; }
+.filtr button, .filtr input[type="submit"] { margin-top: 0; }
+.filtr label { margin: 0; }
+.w-linii { display: flex; gap: 6px; align-items: center; margin: 0; }
+.w-linii select, .krotkie { width: 130px; }
+
 .komunikat { padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; }
 .komunikat.ok { background: #dff0e3; color: #22663a; }
 .komunikat.blad { background: #f8dede; color: #922; }
 .komunikat p { margin: 0; }
+.blad-js { color: #a33; font-size: 13px; margin: 8px 0 0; }
+.podsumowanie { background: #f2f7f6; padding: 8px; border-radius: 4px; margin: 12px 0 0; }
+.podsumowanie:empty { display: none; }
+
+/* ----- statusy ----- */
+.status { padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; white-space: nowrap; }
+.wolny, .nowa             { background: #dff0e3; color: #22663a; }
+.zajęty, .zameldowana     { background: #dde8f5; color: #24538a; }
+.sprzątanie               { background: #fbeed5; color: #8a5a0b; }
+.remont, .anulowana       { background: #f6dddd; color: #922; }
+.zakończona               { background: #eee; color: #555; }
 
 /* ----- telefon ----- */
 @media (max-width: 800px) {
     .kolumny, .kolumny.rowne { grid-template-columns: 1fr; }
     main { padding: 12px; }
+}
+
+/* ----- wydruk ----- */
+@media print {
+    header, footer, .filtr, button, input[type="submit"] { display: none; }
+    .karta { border: 1px solid #999; }
 }
