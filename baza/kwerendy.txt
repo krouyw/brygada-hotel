@@ -1,0 +1,22 @@
+-- Zapytania SQL do bazy hotel (SQLite)
+-- Można je wykonać w programie DB Browser for SQLite: otworzyć plik baza/hotel.db, zakładka "Wykonaj SQL".
+
+-- ===== Pokoje =====
+
+-- Zapytanie 1: numer, typ i cena wolnych pokoi, od najtańszego
+SELECT numer, typ, cena FROM pokoje WHERE status = 'wolny' ORDER BY cena;
+
+-- Zapytanie 2: numer i cena trzech najdroższych pokoi
+SELECT numer, cena FROM pokoje ORDER BY cena DESC LIMIT 3;
+
+-- Zapytanie 3: liczba pokoi każdego typu i ich średnia cena
+SELECT typ, COUNT(*) AS liczba, AVG(cena) AS srednia_cena FROM pokoje GROUP BY typ;
+
+-- Zapytanie 4: dodanie nowego pokoju (id nadawane automatycznie)
+INSERT INTO pokoje (numer, typ, cena, liczba_osob) VALUES ('305', 'Double', 280, 2);
+
+-- Zapytanie 5: zmiana statusu pokoju 305 na remont
+UPDATE pokoje SET status = 'remont' WHERE numer = '305';
+
+-- Zapytanie 6: usunięcie pokoju 305
+DELETE FROM pokoje WHERE numer = '305';

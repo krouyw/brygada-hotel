@@ -2,6 +2,7 @@
 $tytul = 'Pokoje';
 include 'polaczenie.php';
 include 'funkcje.php';
+
 include 'header.php';
 ?>
 
@@ -21,16 +22,29 @@ include 'header.php';
 
         <table>
             <tr><th></th><th>Numer</th><th>Typ</th><th>Cena / noc</th><th>Osoby</th><th>Status</th><th></th></tr>
-            <!-- Przykładowy wiersz: zostanie zastąpiony danymi z bazy -->
-            <tr>
-                <td><img src="img/standard.jpg" alt="Standard" class="miniatura"></td>
-                <td><b>101</b></td>
-                <td>Standard</td>
-                <td>200 zł</td>
-                <td>2</td>
-                <td><span class="status wolny">wolny</span></td>
-                <td></td>
-            </tr>
+            <?php
+            // Lista pokoi (z filtrem statusu)
+            if (isset($_GET['status']) && $_GET['status'] != '') {
+                $filtr = htmlspecialchars($_GET['status']);
+                $wynik = $baza->query("SELECT * FROM pokoje WHERE status = '$filtr' ORDER BY numer");
+            } else {
+                $wynik = $baza->query("SELECT * FROM pokoje ORDER BY numer");
+            }
+
+            while ($pokoj = $wynik->fetchArray()) {
+                $zdjecie = strtolower($pokoj['typ']) . '.jpg';
+
+                echo '<tr>';
+                echo '<td><img src="img/' . $zdjecie . '" alt="' . $pokoj['typ'] . '" class="miniatura"></td>';
+                echo '<td><b>' . $pokoj['numer'] . '</b></td>';
+                echo '<td>' . $pokoj['typ'] . '</td>';
+                echo '<td>' . zl($pokoj['cena']) . '</td>';
+                echo '<td>' . $pokoj['liczba_osob'] . '</td>';
+                echo '<td><span class="status ' . $pokoj['status'] . '">' . $pokoj['status'] . '</span></td>';
+                echo '<td></td>';
+                echo '</tr>';
+            }
+            ?>
         </table>
     </section>
 
