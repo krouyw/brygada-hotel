@@ -3,6 +3,51 @@ $tytul = 'Pokoje';
 include 'polaczenie.php';
 include 'funkcje.php';
 
+// Dodawanie pokoju
+if (isset($_POST['dodaj'])) {
+    // htmlspecialchars zamienia znaki < > ' " na bezpieczne (chroni stronę i zapytanie SQL)
+    $numer = htmlspecialchars(trim($_POST['numer']));
+    $typ   = htmlspecialchars($_POST['typ']);
+    $cena  = (int)$_POST['cena'];
+    $osoby = (int)$_POST['osoby'];
+
+    $ile = $baza->querySingle("SELECT COUNT(*) FROM pokoje WHERE numer = '$numer'");
+
+    if (strlen($numer) != 3 || !ctype_digit($numer)) {
+        $blad = 'Numer pokoju musi mieć 3 cyfry, np. 105.';
+    } elseif ($ile > 0) {
+        $blad = "Pokój $numer już istnieje.";
+    } elseif ($cena <= 0) {
+        $blad = 'Cena musi być większa od 0.';
+    } elseif ($osoby < 1 || $osoby > 6) {
+        $blad = 'Liczba osób musi być od 1 do 6.';
+    } else {
+        $baza->exec("INSERT INTO pokoje (numer, typ, cena, liczba_osob) VALUES ('$numer', '$typ', $cena, $osoby)");
+        $komunikat = "Dodano pokój $numer.";
+    }
+}
+
+// Zmiana statusu pokoju
+if (isset($_POST['zmien'])) {
+    $id     = (int)$_POST['id'];
+    $status = htmlspecialchars($_POST['status']);
+    $baza->exec("UPDATE pokoje SET status = '$status' WHERE id = $id");
+    $komunikat = 'Zmieniono status pokoju.';
+}
+
+// Usuwanie pokoju (tylko gdy nie ma rezerwacji)
+if (isset($_POST['usun'])) {
+    $id  = (int)$_POST['id'];
+    $ile = $baza->querySingle("SELECT COUNT(*) FROM rezerwacje WHERE pokoj_id = $id");
+
+    if ($ile > 0) {
+        $blad = 'Nie można usunąć pokoju, który ma rezerwacje. Ustaw status "remont".';
+    } else {
+        $baza->exec("DELETE FROM pokoje WHERE id = $id");
+        $komunikat = 'Usunięto pokój.';
+    }
+}
+
 include 'header.php';
 ?>
 
@@ -41,7 +86,14 @@ include 'header.php';
                 echo '<td>' . zl($pokoj['cena']) . '</td>';
                 echo '<td>' . $pokoj['liczba_osob'] . '</td>';
                 echo '<td><span class="status ' . $pokoj['status'] . '">' . $pokoj['status'] . '</span></td>';
-                echo '<td></td>';
+                echo '<td>';
+                echo '<form method="post" class="w-linii">';
+                echo '<input type="hidden" name="id" value="' . $pokoj['id'] . '">';
+                echo '<select name="status"><option>wolny</option><option>zajęty</option><option>sprzątanie</option><option>remont</option></select>';
+                echo '<input type="submit" name="zmien" value="Zmień" class="maly">';
+                echo '<input type="submit" name="usun" value="Usuń" class="maly usun" onclick="return confirm(\'Usunąć pokój?\')">';
+                echo '</form>';
+                echo '</td>';
                 echo '</tr>';
             }
             ?>
