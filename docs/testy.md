@@ -8,13 +8,13 @@ Oznaczenia: ✅ działa, ❌ błąd (opis pod tabelą), ⏳ jeszcze nie sprawdzo
 
 | Nr | Co robimy | Oczekiwany wynik | Wynik |
 |---|---|---|---|
-| P1 | Dodać pokój 305, typ Double, 280 zł, 2 osoby | Komunikat „Dodano pokój 305”, pokój jest na liście | ⏳ |
-| P2 | Dodać drugi raz pokój 305 | Błąd „Pokój 305 już istnieje” | ⏳ |
-| P3 | Dodać pokój o numerze 12 | Błąd „Numer pokoju musi mieć 3 cyfry” | ⏳ |
-| P4 | Zmienić status pokoju 305 na „remont” | Komunikat „Zmieniono status pokoju”, nowy kolor statusu | ⏳ |
-| P5 | Filtr „remont” nad listą pokoi | Widać tylko pokoje w remoncie | ⏳ |
-| P6 | Usunąć pokój 305 | Komunikat „Usunięto pokój” | ⏳ |
-| P7 | Usunąć pokój 102 (ma rezerwacje) | Błąd „Nie można usunąć pokoju…”, pokój zostaje | ⏳ |
+| P1 | Dodać pokój 305, typ Double, 280 zł, 2 osoby | Komunikat „Dodano pokój 305”, pokój jest na liście | ✅ |
+| P2 | Dodać drugi raz pokój 305 | Błąd „Pokój 305 już istnieje” | ✅ |
+| P3 | Dodać pokój o numerze 12 | Błąd „Numer pokoju musi mieć 3 cyfry” | ✅ |
+| P4 | Zmienić status pokoju 305 na „remont” | Komunikat „Zmieniono status pokoju”, nowy kolor statusu | ✅ |
+| P5 | Filtr „remont” nad listą pokoi | Widać tylko pokoje w remoncie | ✅ |
+| P6 | Usunąć pokój 305 | Komunikat „Usunięto pokój” | ✅ |
+| P7 | Usunąć pokój 102 (ma rezerwacje) | Błąd „Nie można usunąć pokoju…”, pokój zostaje | ✅ |
 
 ## Goście
 

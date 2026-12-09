@@ -33,8 +33,8 @@ Przy pierwszym uruchomieniu baza `baza/hotel.db` tworzy się sama z pliku `baza/
 | Moduł | Zakres | Stan |
 |---|---|---|
 | 1. Start | wygląd strony, baza danych, funkcje pomocnicze, plan testów | ✅ gotowe |
-| 2. Pokoje | lista pokoi, dodawanie, zmiana statusu, usuwanie | 🔧 w trakcie |
-| 3. Goście | lista gości, wyszukiwanie, dodawanie, usuwanie | ⏳ zaplanowane |
+| 2. Pokoje | lista pokoi, dodawanie, zmiana statusu, usuwanie | ✅ gotowe |
+| 3. Goście | lista gości, wyszukiwanie, dodawanie, usuwanie | 🔧 w trakcie |
 | 4. Rezerwacje | nowa rezerwacja ze sprawdzeniem terminu, anulowanie | ⏳ zaplanowane |
 | 5. Meldunki | zameldowanie, wymeldowanie z wyliczeniem kwoty, historia | ⏳ zaplanowane |
 | 6. Raporty i dokumentacja | obłożenie, przychód, statystyki, instrukcja, prezentacja | ⏳ zaplanowane |
@@ -47,6 +47,13 @@ Przy pierwszym uruchomieniu baza `baza/hotel.db` tworzy się sama z pliku `baza/
 - **Baza:** 4 tabele w `baza/hotel.sql` z danymi przykładowymi, połączenie `polaczenie.php`, liczby na stronie głównej.
 - **Logika:** funkcje pomocnicze `funkcje.php`, wyświetlanie komunikatów i błędów.
 - **Testy:** plan testów `docs/testy.md`.
+
+### Moduł 2: Pokoje
+
+- **UI:** strona `pokoje.php` — formularz dodawania pokoju i tabela ze zdjęciami.
+- **Baza:** lista pokoi z bazy, filtr statusu, pierwsze zapytania w `baza/kwerendy.txt`.
+- **Logika:** dodawanie pokoju z walidacją, zmiana statusu, usuwanie (tylko bez rezerwacji).
+- **Testy:** 7 testów, wszystkie ✅.
 
 ## Dokumentacja
 
