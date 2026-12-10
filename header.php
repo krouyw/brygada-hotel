@@ -12,6 +12,7 @@
     <nav>
         <a href="index.php">Strona główna</a>
         <a href="pokoje.php">Pokoje</a>
+        <a href="goscie.php">Goście</a>
     </nav>
 </header>
 <main>
