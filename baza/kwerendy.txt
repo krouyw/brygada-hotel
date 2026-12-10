@@ -20,3 +20,11 @@ UPDATE pokoje SET status = 'remont' WHERE numer = '305';
 
 -- Zapytanie 6: usunięcie pokoju 305
 DELETE FROM pokoje WHERE numer = '305';
+
+-- ===== Goście =====
+
+-- Zapytanie 7: imię, nazwisko i pierwsze 3 znaki numeru dokumentu gości
+SELECT imie, nazwisko, SUBSTR(nr_dokumentu, 1, 3) FROM goscie;
+
+-- Zapytanie 8: goście, których nazwisko zaczyna się na literę K
+SELECT imie, nazwisko, telefon FROM goscie WHERE nazwisko LIKE 'K%';

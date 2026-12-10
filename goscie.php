@@ -2,6 +2,7 @@
 $tytul = 'Goście';
 include 'polaczenie.php';
 include 'funkcje.php';
+
 include 'header.php';
 ?>
 
@@ -14,15 +15,31 @@ include 'header.php';
         </form>
         <table>
             <tr><th>Imię i nazwisko</th><th>Telefon</th><th>E-mail</th><th>Dokument</th><th>Rezerwacje</th><th></th></tr>
-            <!-- Przykładowy wiersz: zostanie zastąpiony danymi z bazy -->
-            <tr>
-                <td><b>Anna Nowak</b></td>
-                <td>600111222</td>
-                <td>anna.nowak@example.com</td>
-                <td>ABC123456</td>
-                <td>2</td>
-                <td></td>
-            </tr>
+            <?php
+            // Lista gości z liczbą rezerwacji (i wyszukiwanie)
+            $szukaj = '';
+            if (isset($_GET['szukaj'])) {
+                $szukaj = htmlspecialchars(trim($_GET['szukaj']));
+            }
+
+            $wynik = $baza->query("SELECT goscie.*, COUNT(rezerwacje.id) AS ile
+                FROM goscie
+                LEFT JOIN rezerwacje ON rezerwacje.gosc_id = goscie.id
+                WHERE goscie.imie LIKE '%$szukaj%' OR goscie.nazwisko LIKE '%$szukaj%'
+                GROUP BY goscie.id
+                ORDER BY goscie.nazwisko");
+
+            while ($gosc = $wynik->fetchArray()) {
+                echo '<tr>';
+                echo '<td><b>' . $gosc['imie'] . ' ' . $gosc['nazwisko'] . '</b></td>';
+                echo '<td>' . $gosc['telefon'] . '</td>';
+                echo '<td>' . $gosc['email'] . '</td>';
+                echo '<td>' . $gosc['nr_dokumentu'] . '</td>';
+                echo '<td>' . $gosc['ile'] . '</td>';
+                echo '<td></td>';
+                echo '</tr>';
+            }
+            ?>
         </table>
     </section>
 
