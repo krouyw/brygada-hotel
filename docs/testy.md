@@ -20,12 +20,12 @@ Oznaczenia: ✅ działa, ❌ błąd (opis pod tabelą), ⏳ jeszcze nie sprawdzo
 
 | Nr | Co robimy | Oczekiwany wynik | Wynik |
 |---|---|---|---|
-| G1 | Dodać gościa Jan Kowalski, telefon 600123123 | Komunikat „Dodano gościa”, gość na liście | ⏳ |
-| G2 | Dodać gościa z nazwiskiem O'Brien (z apostrofem) | Gość dodany, nie ma błędu SQL | ⏳ |
-| G3 | Dodać gościa z imieniem `<b>Test</b>` | Na liście widać tekst `<b>Test</b>`, a nie pogrubienie | ⏳ |
-| G4 | Wpisać „Now” w wyszukiwarkę | Widać tylko gości pasujących do „Now” | ⏳ |
-| G5 | Dodać gościa z telefonem „123” | Błąd „Telefon musi mieć co najmniej 9 cyfr” | ⏳ |
-| G6 | Usunąć gościa, który ma rezerwacje | Błąd „Nie można usunąć gościa…” | ⏳ |
+| G1 | Dodać gościa Jan Kowalski, telefon 600123123 | Komunikat „Dodano gościa”, gość na liście | ✅ |
+| G2 | Dodać gościa z nazwiskiem O'Brien (z apostrofem) | Gość dodany, nie ma błędu SQL | ✅ |
+| G3 | Dodać gościa z imieniem `<b>Test</b>` | Na liście widać tekst `<b>Test</b>`, a nie pogrubienie | ✅ |
+| G4 | Wpisać „Now” w wyszukiwarkę | Widać tylko gości pasujących do „Now” | ✅ |
+| G5 | Dodać gościa z telefonem „123” | Błąd „Telefon musi mieć co najmniej 9 cyfr” | ✅ |
+| G6 | Usunąć gościa, który ma rezerwacje | Błąd „Nie można usunąć gościa…” | ✅ |
 
 ## Rezerwacje
 
