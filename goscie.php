@@ -3,6 +3,40 @@ $tytul = 'Goście';
 include 'polaczenie.php';
 include 'funkcje.php';
 
+// Dodawanie gościa
+if (isset($_POST['dodaj'])) {
+    $imie     = htmlspecialchars(trim($_POST['imie']));
+    $nazwisko = htmlspecialchars(trim($_POST['nazwisko']));
+    $telefon  = htmlspecialchars(trim($_POST['telefon']));
+    $email    = htmlspecialchars(trim($_POST['email']));
+    $dokument = htmlspecialchars(strtoupper(trim($_POST['dokument'])));
+
+    if (strlen($imie) < 2) {
+        $blad = 'Podaj imię.';
+    } elseif (strlen($nazwisko) < 2) {
+        $blad = 'Podaj nazwisko.';
+    } elseif (strlen($telefon) < 9) {
+        $blad = 'Telefon musi mieć co najmniej 9 cyfr.';
+    } else {
+        $baza->exec("INSERT INTO goscie (imie, nazwisko, telefon, email, nr_dokumentu)
+                     VALUES ('$imie', '$nazwisko', '$telefon', '$email', '$dokument')");
+        $komunikat = "Dodano gościa: $imie $nazwisko.";
+    }
+}
+
+// Usuwanie gościa (tylko gdy nie ma rezerwacji)
+if (isset($_POST['usun'])) {
+    $id  = (int)$_POST['id'];
+    $ile = $baza->querySingle("SELECT COUNT(*) FROM rezerwacje WHERE gosc_id = $id");
+
+    if ($ile > 0) {
+        $blad = 'Nie można usunąć gościa, który ma rezerwacje.';
+    } else {
+        $baza->exec("DELETE FROM goscie WHERE id = $id");
+        $komunikat = 'Usunięto gościa.';
+    }
+}
+
 include 'header.php';
 ?>
 
@@ -36,7 +70,12 @@ include 'header.php';
                 echo '<td>' . $gosc['email'] . '</td>';
                 echo '<td>' . $gosc['nr_dokumentu'] . '</td>';
                 echo '<td>' . $gosc['ile'] . '</td>';
-                echo '<td></td>';
+                echo '<td>';
+                echo '<form method="post" class="w-linii">';
+                echo '<input type="hidden" name="id" value="' . $gosc['id'] . '">';
+                echo '<input type="submit" name="usun" value="Usuń" class="maly usun" onclick="return confirm(\'Usunąć gościa?\')">';
+                echo '</form>';
+                echo '</td>';
                 echo '</tr>';
             }
             ?>
