@@ -13,6 +13,7 @@
         <a href="index.php">Strona główna</a>
         <a href="pokoje.php">Pokoje</a>
         <a href="goscie.php">Goście</a>
+        <a href="rezerwacje.php">Rezerwacje</a>
     </nav>
 </header>
 <main>
