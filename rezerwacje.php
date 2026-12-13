@@ -3,6 +3,49 @@ $tytul = 'Rezerwacje';
 include 'polaczenie.php';
 include 'funkcje.php';
 
+// Nowa rezerwacja
+if (isset($_POST['rezerwuj'])) {
+    $gosc_id  = (int)$_POST['gosc_id'];
+    $pokoj_id = (int)$_POST['pokoj_id'];
+    $data_od  = htmlspecialchars($_POST['data_od']);
+    $data_do  = htmlspecialchars($_POST['data_do']);
+    $osoby    = (int)$_POST['osoby'];
+
+    // Ile osób mieści pokój i jaki ma status
+    $max_osob = $baza->querySingle("SELECT liczba_osob FROM pokoje WHERE id = $pokoj_id");
+    $status   = $baza->querySingle("SELECT status FROM pokoje WHERE id = $pokoj_id");
+
+    // Czy pokój jest już zajęty w tym terminie (terminy nachodzą na siebie)
+    $zajety = $baza->querySingle("SELECT COUNT(*) FROM rezerwacje
+        WHERE pokoj_id = $pokoj_id AND status IN ('nowa', 'zameldowana')
+        AND data_od < '$data_do' AND data_do > '$data_od'");
+
+    if ($gosc_id == 0 || $pokoj_id == 0) {
+        $blad = 'Wybierz gościa i pokój.';
+    } elseif ($data_od < date('Y-m-d')) {
+        $blad = 'Data przyjazdu nie może być w przeszłości.';
+    } elseif ($data_do <= $data_od) {
+        $blad = 'Data wyjazdu musi być późniejsza niż data przyjazdu.';
+    } elseif ($osoby > $max_osob) {
+        $blad = "Ten pokój mieści maksymalnie $max_osob os.";
+    } elseif ($status == 'remont') {
+        $blad = 'Ten pokój jest w remoncie.';
+    } elseif ($zajety > 0) {
+        $blad = 'Ten pokój jest już zarezerwowany w wybranym terminie.';
+    } else {
+        $baza->exec("INSERT INTO rezerwacje (gosc_id, pokoj_id, data_od, data_do, liczba_osob)
+                     VALUES ($gosc_id, $pokoj_id, '$data_od', '$data_do', $osoby)");
+        $komunikat = 'Rezerwacja została dodana.';
+    }
+}
+
+// Anulowanie rezerwacji
+if (isset($_POST['anuluj'])) {
+    $id = (int)$_POST['id'];
+    $baza->exec("UPDATE rezerwacje SET status = 'anulowana' WHERE id = $id AND status = 'nowa'");
+    $komunikat = "Anulowano rezerwację nr $id.";
+}
+
 include 'header.php';
 ?>
 
@@ -48,7 +91,14 @@ include 'header.php';
                 echo '<td>' . $noce . '</td>';
                 echo '<td>' . zl($noce * $rez['cena']) . '</td>';
                 echo '<td><span class="status ' . $rez['status'] . '">' . $rez['status'] . '</span></td>';
-                echo '<td></td>';
+                echo '<td>';
+                if ($rez['status'] == 'nowa') {
+                    echo '<form method="post">';
+                    echo '<input type="hidden" name="id" value="' . $rez['id'] . '">';
+                    echo '<input type="submit" name="anuluj" value="Anuluj" class="maly usun" onclick="return confirm(\'Anulować rezerwację?\')">';
+                    echo '</form>';
+                }
+                echo '</td>';
                 echo '</tr>';
             }
             ?>
@@ -96,5 +146,7 @@ include 'header.php';
         </form>
     </section>
 </div>
+
+<script src="walidacja.js"></script>
 
 <?php include 'footer.php'; ?>
