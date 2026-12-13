@@ -2,6 +2,7 @@
 $tytul = 'Rezerwacje';
 include 'polaczenie.php';
 include 'funkcje.php';
+
 include 'header.php';
 ?>
 
@@ -20,18 +21,37 @@ include 'header.php';
         </form>
         <table>
             <tr><th>Nr</th><th>Gość</th><th>Pokój</th><th>Przyjazd</th><th>Wyjazd</th><th>Noce</th><th>Koszt</th><th>Status</th><th></th></tr>
-            <!-- Przykładowy wiersz: zostanie zastąpiony danymi z bazy -->
-            <tr>
-                <td>1</td>
-                <td>Anna Nowak</td>
-                <td><b>101</b> <small>Standard</small></td>
-                <td>01.12.2026</td>
-                <td>04.12.2026</td>
-                <td>3</td>
-                <td>600 zł</td>
-                <td><span class="status nowa">nowa</span></td>
-                <td></td>
-            </tr>
+            <?php
+            // Lista rezerwacji (z filtrem statusu)
+            $warunek = '';
+            if (isset($_GET['status']) && $_GET['status'] != '') {
+                $filtr = htmlspecialchars($_GET['status']);
+                $warunek = "WHERE rezerwacje.status = '$filtr'";
+            }
+
+            $wynik = $baza->query("SELECT rezerwacje.*, goscie.imie, goscie.nazwisko, pokoje.numer, pokoje.typ, pokoje.cena
+                FROM rezerwacje
+                JOIN goscie ON goscie.id = rezerwacje.gosc_id
+                JOIN pokoje ON pokoje.id = rezerwacje.pokoj_id
+                $warunek
+                ORDER BY rezerwacje.data_od DESC");
+
+            while ($rez = $wynik->fetchArray()) {
+                $noce = liczba_nocy($rez['data_od'], $rez['data_do']);
+
+                echo '<tr>';
+                echo '<td>' . $rez['id'] . '</td>';
+                echo '<td>' . $rez['imie'] . ' ' . $rez['nazwisko'] . '</td>';
+                echo '<td><b>' . $rez['numer'] . '</b> <small>' . $rez['typ'] . '</small></td>';
+                echo '<td>' . data_pl($rez['data_od']) . '</td>';
+                echo '<td>' . data_pl($rez['data_do']) . '</td>';
+                echo '<td>' . $noce . '</td>';
+                echo '<td>' . zl($noce * $rez['cena']) . '</td>';
+                echo '<td><span class="status ' . $rez['status'] . '">' . $rez['status'] . '</span></td>';
+                echo '<td></td>';
+                echo '</tr>';
+            }
+            ?>
         </table>
     </section>
 
@@ -41,12 +61,27 @@ include 'header.php';
             <label for="gosc">Gość</label>
             <select id="gosc" name="gosc_id" required>
                 <option value="">-- wybierz --</option>
+                <?php
+                $wynik = $baza->query("SELECT id, imie, nazwisko FROM goscie ORDER BY nazwisko");
+                while ($gosc = $wynik->fetchArray()) {
+                    echo '<option value="' . $gosc['id'] . '">' . $gosc['nazwisko'] . ' ' . $gosc['imie'] . '</option>';
+                }
+                ?>
             </select>
             <small><a href="goscie.php">+ dodaj nowego gościa</a></small>
 
             <label for="pokoj">Pokój</label>
             <select id="pokoj" name="pokoj_id" required>
                 <option value="">-- wybierz --</option>
+                <?php
+                // Pokoje w remoncie nie są pokazywane
+                $wynik = $baza->query("SELECT * FROM pokoje WHERE status <> 'remont' ORDER BY numer");
+                while ($pokoj = $wynik->fetchArray()) {
+                    echo '<option value="' . $pokoj['id'] . '" data-cena="' . $pokoj['cena'] . '" data-osoby="' . $pokoj['liczba_osob'] . '">';
+                    echo $pokoj['numer'] . ' - ' . $pokoj['typ'] . ', ' . $pokoj['cena'] . ' zł, do ' . $pokoj['liczba_osob'] . ' os.';
+                    echo '</option>';
+                }
+                ?>
             </select>
 
             <label for="data_od">Data przyjazdu</label>
