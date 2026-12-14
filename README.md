@@ -35,8 +35,8 @@ Przy pierwszym uruchomieniu baza `baza/hotel.db` tworzy się sama z pliku `baza/
 | 1. Start | wygląd strony, baza danych, funkcje pomocnicze, plan testów | ✅ gotowe |
 | 2. Pokoje | lista pokoi, dodawanie, zmiana statusu, usuwanie | ✅ gotowe |
 | 3. Goście | lista gości, wyszukiwanie, dodawanie, usuwanie | ✅ gotowe |
-| 4. Rezerwacje | nowa rezerwacja ze sprawdzeniem terminu, anulowanie | 🔧 w trakcie |
-| 5. Meldunki | zameldowanie, wymeldowanie z wyliczeniem kwoty, historia | ⏳ zaplanowane |
+| 4. Rezerwacje | nowa rezerwacja ze sprawdzeniem terminu, anulowanie | ✅ gotowe |
+| 5. Meldunki | zameldowanie, wymeldowanie z wyliczeniem kwoty, historia | 🔧 w trakcie |
 | 6. Raporty i dokumentacja | obłożenie, przychód, statystyki, instrukcja, prezentacja | ⏳ zaplanowane |
 
 ## Dziennik prac
@@ -61,6 +61,13 @@ Przy pierwszym uruchomieniu baza `baza/hotel.db` tworzy się sama z pliku `baza/
 - **Baza:** lista gości z liczbą rezerwacji (LEFT JOIN, GROUP BY), wyszukiwanie (LIKE).
 - **Logika:** dodawanie gościa z walidacją, zabezpieczenie tekstu (`htmlspecialchars`), usuwanie.
 - **Testy:** 6 testów, wszystkie ✅.
+
+### Moduł 4: Rezerwacje
+
+- **UI:** strona `rezerwacje.php` — formularz rezerwacji i tabela.
+- **Baza:** lista rezerwacji (JOIN trzech tabel), goście i pokoje w formularzu.
+- **Logika:** sprawdzanie dat, liczby osób i wolnego terminu, anulowanie, podsumowanie kosztu w JavaScript (`walidacja.js`).
+- **Testy:** 8 testów, wszystkie ✅.
 
 ## Dokumentacja
 

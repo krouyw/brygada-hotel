@@ -31,14 +31,14 @@ Oznaczenia: ✅ działa, ❌ błąd (opis pod tabelą), ⏳ jeszcze nie sprawdzo
 
 | Nr | Co robimy | Oczekiwany wynik | Wynik |
 |---|---|---|---|
-| R1 | Wybrać pokój i daty | Pod formularzem: „Liczba nocy: X, koszt: Y zł” (JavaScript) | ⏳ |
-| R2 | Wpisać 4 osoby do pokoju Standard | Komunikat „mieści maksymalnie 2 os.”, formularz się nie wysyła | ⏳ |
-| R3 | Data wyjazdu wcześniejsza niż przyjazdu | Błąd, rezerwacja nie zostaje dodana | ⏳ |
-| R4 | Rezerwacja pokoju 303 za 20 dni na 3 noce | Komunikat „Rezerwacja została dodana” | ⏳ |
-| R5 | Ten sam pokój na nakładające się daty | Błąd „już zarezerwowany w wybranym terminie” | ⏳ |
-| R6 | Rezerwacja od dnia wyjazdu poprzedniego gościa | Rezerwacja dodana (to nie jest konflikt) | ⏳ |
-| R7 | Pokój 301 (remont) w formularzu | Pokoju 301 nie ma na liście | ⏳ |
-| R8 | Anulować rezerwację o statusie „nowa” | Status zmienia się na „anulowana” | ⏳ |
+| R1 | Wybrać pokój i daty | Pod formularzem: „Liczba nocy: X, koszt: Y zł” (JavaScript) | ✅ |
+| R2 | Wpisać 4 osoby do pokoju Standard | Komunikat „mieści maksymalnie 2 os.”, formularz się nie wysyła | ✅ |
+| R3 | Data wyjazdu wcześniejsza niż przyjazdu | Błąd, rezerwacja nie zostaje dodana | ✅ |
+| R4 | Rezerwacja pokoju 303 za 20 dni na 3 noce | Komunikat „Rezerwacja została dodana” | ✅ |
+| R5 | Ten sam pokój na nakładające się daty | Błąd „już zarezerwowany w wybranym terminie” | ✅ |
+| R6 | Rezerwacja od dnia wyjazdu poprzedniego gościa | Rezerwacja dodana (to nie jest konflikt) | ✅ |
+| R7 | Pokój 301 (remont) w formularzu | Pokoju 301 nie ma na liście | ✅ |
+| R8 | Anulować rezerwację o statusie „nowa” | Status zmienia się na „anulowana” | ✅ |
 
 ## Meldunki
 
