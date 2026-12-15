@@ -14,6 +14,7 @@
         <a href="pokoje.php">Pokoje</a>
         <a href="goscie.php">Goście</a>
         <a href="rezerwacje.php">Rezerwacje</a>
+        <a href="meldunki.php">Meldunki</a>
     </nav>
 </header>
 <main>
