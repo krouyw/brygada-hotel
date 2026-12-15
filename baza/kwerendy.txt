@@ -40,3 +40,15 @@ ORDER BY rezerwacje.data_od;
 
 -- Zapytanie 10: rezerwacje zaczynające się w ciągu najbliższych 7 dni
 SELECT * FROM rezerwacje WHERE data_od BETWEEN date('now') AND date('now', '+7 days');
+
+-- ===== Meldunki =====
+
+-- Zapytanie 11: łączny przychód z zakończonych pobytów
+SELECT SUM(kwota) AS przychod FROM meldunki WHERE data_wymeldowania IS NOT NULL;
+
+-- Zapytanie 12: goście, którzy teraz są w hotelu
+SELECT goscie.imie, goscie.nazwisko, meldunki.data_zameldowania
+FROM meldunki
+JOIN rezerwacje ON rezerwacje.id = meldunki.rezerwacja_id
+JOIN goscie ON goscie.id = rezerwacje.gosc_id
+WHERE meldunki.data_wymeldowania IS NULL;
