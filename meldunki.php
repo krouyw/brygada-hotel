@@ -3,6 +3,49 @@ $tytul = 'Meldunki';
 include 'polaczenie.php';
 include 'funkcje.php';
 
+// Zameldowanie gościa
+if (isset($_POST['zamelduj'])) {
+    $id       = (int)$_POST['id'];
+    $dokument = htmlspecialchars(strtoupper(trim($_POST['dokument'])));
+
+    $status   = $baza->querySingle("SELECT status FROM rezerwacje WHERE id = $id");
+
+    if ($status != 'nowa') {
+        $blad = 'Ten gość jest już zameldowany.';
+    } elseif (strlen($dokument) < 5) {
+        $blad = 'Podaj numer dokumentu gościa (min. 5 znaków).';
+    } else {
+        $gosc_id  = $baza->querySingle("SELECT gosc_id FROM rezerwacje WHERE id = $id");
+        $pokoj_id = $baza->querySingle("SELECT pokoj_id FROM rezerwacje WHERE id = $id");
+
+        $baza->exec("UPDATE goscie SET nr_dokumentu = '$dokument' WHERE id = $gosc_id");
+        $baza->exec("INSERT INTO meldunki (rezerwacja_id, data_zameldowania) VALUES ($id, datetime('now', 'localtime'))");
+        $baza->exec("UPDATE rezerwacje SET status = 'zameldowana' WHERE id = $id");
+        $baza->exec("UPDATE pokoje SET status = 'zajęty' WHERE id = $pokoj_id");
+        $komunikat = 'Gość został zameldowany.';
+    }
+}
+
+// Wymeldowanie gościa: kwota = liczba nocy x cena pokoju
+if (isset($_POST['wymelduj'])) {
+    $id  = (int)$_POST['id'];
+    $rez = $baza->querySingle("SELECT rezerwacje.*, pokoje.cena FROM rezerwacje
+        JOIN pokoje ON pokoje.id = rezerwacje.pokoj_id
+        WHERE rezerwacje.id = $id", true);
+
+    if ($rez['status'] != 'zameldowana') {
+        $blad = 'Ten gość jest już wymeldowany.';
+    } else {
+        $kwota    = liczba_nocy($rez['data_od'], $rez['data_do']) * $rez['cena'];
+        $pokoj_id = $rez['pokoj_id'];
+
+        $baza->exec("UPDATE meldunki SET data_wymeldowania = datetime('now', 'localtime'), kwota = $kwota WHERE rezerwacja_id = $id");
+        $baza->exec("UPDATE rezerwacje SET status = 'zakończona' WHERE id = $id");
+        $baza->exec("UPDATE pokoje SET status = 'sprzątanie' WHERE id = $pokoj_id");
+        $komunikat = 'Gość wymeldowany. Do zapłaty: ' . zl($kwota) . '.';
+    }
+}
+
 include 'header.php';
 
 $dzis = date('Y-m-d');
