@@ -44,11 +44,11 @@ Oznaczenia: ✅ działa, ❌ błąd (opis pod tabelą), ⏳ jeszcze nie sprawdzo
 
 | Nr | Co robimy | Oczekiwany wynik | Wynik |
 |---|---|---|---|
-| M1 | Zameldować gościa z dokumentem „AB1” | Błąd „min. 5 znaków” | ⏳ |
-| M2 | Zameldować gościa z poprawnym dokumentem | Gość w tabeli „Goście w hotelu”, pokój „zajęty” | ⏳ |
-| M3 | Odświeżyć stronę (F5) po zameldowaniu i wysłać formularz ponownie | Błąd „już zameldowany”, gość nie jest meldowany drugi raz | ⏳ |
-| M4 | Wymeldować gościa | „Do zapłaty: X zł” = noce × cena, pokój „sprzątanie” | ⏳ |
-| M5 | Sprawdzić historię meldunków | Nowy wpis z datą zameldowania i wymeldowania | ⏳ |
+| M1 | Zameldować gościa z dokumentem „AB1” | Błąd „min. 5 znaków” | ✅ |
+| M2 | Zameldować gościa z poprawnym dokumentem | Gość w tabeli „Goście w hotelu”, pokój „zajęty” | ✅ |
+| M3 | Odświeżyć stronę (F5) po zameldowaniu i wysłać formularz ponownie | Błąd „już zameldowany”, gość nie jest meldowany drugi raz | ✅ |
+| M4 | Wymeldować gościa | „Do zapłaty: X zł” = noce × cena, pokój „sprzątanie” | ✅ |
+| M5 | Sprawdzić historię meldunków | Nowy wpis z datą zameldowania i wymeldowania | ✅ |
 
 ## Raporty
 

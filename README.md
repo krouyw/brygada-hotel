@@ -36,8 +36,8 @@ Przy pierwszym uruchomieniu baza `baza/hotel.db` tworzy się sama z pliku `baza/
 | 2. Pokoje | lista pokoi, dodawanie, zmiana statusu, usuwanie | ✅ gotowe |
 | 3. Goście | lista gości, wyszukiwanie, dodawanie, usuwanie | ✅ gotowe |
 | 4. Rezerwacje | nowa rezerwacja ze sprawdzeniem terminu, anulowanie | ✅ gotowe |
-| 5. Meldunki | zameldowanie, wymeldowanie z wyliczeniem kwoty, historia | 🔧 w trakcie |
-| 6. Raporty i dokumentacja | obłożenie, przychód, statystyki, instrukcja, prezentacja | ⏳ zaplanowane |
+| 5. Meldunki | zameldowanie, wymeldowanie z wyliczeniem kwoty, historia | ✅ gotowe |
+| 6. Raporty i dokumentacja | obłożenie, przychód, statystyki, instrukcja, prezentacja | 🔧 w trakcie |
 
 ## Dziennik prac
 
@@ -68,6 +68,13 @@ Przy pierwszym uruchomieniu baza `baza/hotel.db` tworzy się sama z pliku `baza/
 - **Baza:** lista rezerwacji (JOIN trzech tabel), goście i pokoje w formularzu.
 - **Logika:** sprawdzanie dat, liczby osób i wolnego terminu, anulowanie, podsumowanie kosztu w JavaScript (`walidacja.js`).
 - **Testy:** 8 testów, wszystkie ✅.
+
+### Moduł 5: Meldunki
+
+- **UI:** strona `meldunki.php` — tabele „Do zameldowania”, „Goście w hotelu”, „Historia”.
+- **Baza:** listy z bazy.
+- **Logika:** zameldowanie z numerem dokumentu, wymeldowanie z wyliczeniem kwoty (noce × cena), zmiana statusu pokoju.
+- **Testy:** 5 testów, wszystkie ✅.
 
 ## Dokumentacja
 
