@@ -52,3 +52,16 @@ FROM meldunki
 JOIN rezerwacje ON rezerwacje.id = meldunki.rezerwacja_id
 JOIN goscie ON goscie.id = rezerwacje.gosc_id
 WHERE meldunki.data_wymeldowania IS NULL;
+
+-- ===== Raporty =====
+
+-- Zapytanie 13: liczba rezerwacji w każdym statusie
+SELECT status, COUNT(*) AS ile FROM rezerwacje GROUP BY status;
+
+-- Zapytanie 14: przychód wg typu pokoju
+SELECT pokoje.typ, SUM(meldunki.kwota) AS przychod
+FROM meldunki
+JOIN rezerwacje ON rezerwacje.id = meldunki.rezerwacja_id
+JOIN pokoje ON pokoje.id = rezerwacje.pokoj_id
+GROUP BY pokoje.typ
+ORDER BY przychod DESC;
