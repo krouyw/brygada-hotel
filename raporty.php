@@ -7,11 +7,18 @@ include 'header.php';
 // Okres raportu: domyślnie ostatnie 30 dni
 $od = date('Y-m-d', strtotime('-30 days'));
 $do = date('Y-m-d');
-if (!empty($_GET['od'])) {
-    $od = htmlspecialchars($_GET['od']);
+
+// Daty z formularza przyjmujemy tylko wtedy, gdy są poprawne (strtotime zwraca false dla złej daty)
+if (!empty($_GET['od']) && strtotime($_GET['od']) != false) {
+    $od = date('Y-m-d', strtotime($_GET['od']));
 }
-if (!empty($_GET['do'])) {
-    $do = htmlspecialchars($_GET['do']);
+if (!empty($_GET['do']) && strtotime($_GET['do']) != false) {
+    $do = date('Y-m-d', strtotime($_GET['do']));
+}
+if ($od > $do) {
+    echo '<p class="komunikat blad">Data "od" jest późniejsza niż "do" — pokazuję ostatnie 30 dni.</p>';
+    $od = date('Y-m-d', strtotime('-30 days'));
+    $do = date('Y-m-d');
 }
 ?>
 
@@ -42,6 +49,7 @@ if (!empty($_GET['do'])) {
         <label for="do">do</label>
         <input type="date" id="do" name="do" value="<?php echo $do; ?>">
         <input type="submit" value="Pokaż">
+        <button type="button" onclick="window.print()">Drukuj</button>
     </form>
 </section>
 
